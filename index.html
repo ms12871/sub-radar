@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubRadar — Local-First Subscription Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>SubRadar</h1>
+        <p class="subtitle">100% private, browser-stored recurring bill tracker</p>
+      </div>
+      <div class="data-actions">
+        <button id="exportBtn" class="btn-secondary" title="Download JSON backup">Export Backup</button>
+        <label for="importInput" class="btn-secondary">Import Backup</label>
+        <input type="file" id="importInput" accept=".json" hidden />
+      </div>
+    </header>
+
+    <!-- Summary Metrics -->
+    <section class="summary-grid">
+      <div class="card stat-card">
+        <span class="stat-label">Monthly Equivalent</span>
+        <strong id="monthlyTotal" class="stat-value">$0.00</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Annual Projection</span>
+        <strong id="yearlyTotal" class="stat-value">$0.00</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Due Within 7 Days</span>
+        <strong id="upcomingCount" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- Add Subscription Form -->
+    <section class="card form-section">
+      <h2 id="formTitle">Add Subscription or Trial</h2>
+      <form id="subForm">
+        <div class="form-grid">
+          <input type="text" id="name" placeholder="Service (e.g., iCloud+, Netflix)" required />
+          <input type="number" id="cost" placeholder="Cost ($)" step="0.01" min="0" required />
+          <select id="cycle">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+            <option value="weekly">Weekly</option>
+          </select>
+          <input type="date" id="nextDate" required />
+          <label class="checkbox-label">
+            <input type="checkbox" id="isTrial" /> Free Trial
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submitBtn">Add</button>
+            <button type="button" class="btn-secondary" id="cancelEditBtn" hidden>Cancel</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Active Subscriptions List -->
+    <section class="list-section">
+      <h2>Active Subscriptions</h2>
+      <div id="subList" class="sub-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
